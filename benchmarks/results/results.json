@@ -1,0 +1,1398 @@
+{
+  "ollama_version": "0.40.25",
+  "max_tokens": 320,
+  "timeout": 120,
+  "cases": [
+    {
+      "id": "G01",
+      "category": "Мэндчилгээ",
+      "prompt": "сайн уу",
+      "required": [
+        "сайн.*уу",
+        "тусла"
+      ]
+    },
+    {
+      "id": "G02",
+      "category": "Мэндчилгээ",
+      "prompt": "Өглөөний мэнд!",
+      "required": [
+        "өглөөний мэнд",
+        "тусла"
+      ]
+    },
+    {
+      "id": "Q01",
+      "category": "Ердийн асуулт",
+      "prompt": "Нэг цагт хэдэн минут байдаг вэ? Нэг богино өгүүлбэрээр хариул.",
+      "required": [
+        "60|жар",
+        "минут"
+      ]
+    },
+    {
+      "id": "Q02",
+      "category": "Ердийн асуулт",
+      "prompt": "Ус ердийн даралтад хэдэн хэмд хөлддөг вэ? Цельсээр нэг өгүүлбэрээр хариул.",
+      "required": [
+        "(?<![0-9-])0(?![0-9])|тэг",
+        "цельс|°\\s*c|хэм|градус"
+      ]
+    },
+    {
+      "id": "Q03",
+      "category": "Ердийн асуулт",
+      "prompt": "Нарны аймгийн улаан гараг аль вэ? Нэг өгүүлбэрээр Монгол хэлээр хариул.",
+      "required": [
+        "ангараг"
+      ]
+    },
+    {
+      "id": "Q04",
+      "category": "Ердийн асуулт",
+      "prompt": "192 минут хэдэн цаг, хэдэн минут болохыг нэг өгүүлбэрээр хэл.",
+      "required": [
+        "(3|гурван?)\\s*цаг",
+        "(12|арван хоёр)\\s*минут"
+      ]
+    },
+    {
+      "id": "Q05",
+      "category": "Ердийн асуулт",
+      "prompt": "Алим, лийр, луувангаас аль нь хүнсний ногоо вэ? Нэг өгүүлбэрээр хариул.",
+      "required": [
+        "лууван",
+        "ногоо"
+      ]
+    },
+    {
+      "id": "Q06",
+      "category": "Ердийн асуулт",
+      "prompt": "Үйлдлийн систем гэж юу вэ? Төхөөрөмжийн нөөц ба программыг дурдаад нэг өгүүлбэрээр тайлбарла.",
+      "required": [
+        "нөөц|тоног төхөөрөмж",
+        "програм|апп",
+        "удирд|зохицуул|ажиллуул"
+      ]
+    },
+    {
+      "id": "P01",
+      "category": "Төлөвлөлт",
+      "prompt": "Зөвхөн 30 минут байна. 10 минут уншиж, 15 минут дасгал хийж, 5 минут дүгнэх хуваарийг нэг мөрөөр бич.",
+      "required": [
+        "10\\s*минут[^,;.\\n]*(унш)|унш[^,;.\\n]*10\\s*минут",
+        "15\\s*минут[^,;.\\n]*(дасгал)|дасгал[^,;.\\n]*15\\s*минут",
+        "5\\s*минут[^,;.\\n]*(дүгн)|дүгн[^,;.\\n]*(?<!1)5\\s*минут"
+      ]
+    },
+    {
+      "id": "P02",
+      "category": "Төлөвлөлт",
+      "prompt": "Өнөөдөр 17:00-д тайлан илгээнэ. Илгээхээс өмнө бичих, шалгах гэсэн хоёр алхмыг дарааллаар нэг өгүүлбэрт төлөвлө.",
+      "required": [
+        "(бич|боловсруул).*(шалга|хяна).*(илгээ|явуул)",
+        "17[:.]00"
+      ]
+    },
+    {
+      "id": "P03",
+      "category": "Төлөвлөлт",
+      "prompt": "Маргаашийн илтгэлийг бэлдэхдээ эхлээд сэдвээ сонгох, дараа нь слайд хийх, төгсгөлд нь давтах хэрэгтэй. Нэг мөрөөр төлөвлөгөө бич.",
+      "required": [
+        "сэдэв|сэдв",
+        "слайд",
+        "давт|турш",
+        "(сэдэв|сэдв).*слайд.*(давт|турш)"
+      ]
+    },
+    {
+      "id": "P04",
+      "category": "Төлөвлөлт",
+      "prompt": "Гурван ажлаас математикийн даалгавар өнөөдөр, номын тэмдэглэл маргааш, зураг баасан гарагт дуусна. Хугацаагаар нь эрэмбэлж нэг өгүүлбэрээр хэл.",
+      "required": [
+        "математик.*тэмдэглэл.*зураг"
+      ]
+    },
+    {
+      "id": "P05",
+      "category": "Төлөвлөлт",
+      "prompt": "Хичээл 14:20-д эхэлнэ, замд 25 минут, эрт очиход 5 минут хэрэгтэй. Хэдэн цагт гарахаа нэг өгүүлбэрээр хэл.",
+      "required": [
+        "13[:.]50",
+        "гар|ява|хөдл"
+      ]
+    },
+    {
+      "id": "P06",
+      "category": "Төлөвлөлт",
+      "prompt": "Оройн төлөвлөгөөнд 18:00-д ус уух, 18:15-д зугаалах хоёр ажлыг хугацаатай нь нэг мөрөөр оруул.",
+      "required": [
+        "18[:.]00",
+        "18[:.]15",
+        "ус\\s+уу|ус\\s+уух",
+        "зугаал|алх"
+      ]
+    },
+    {
+      "id": "C01",
+      "category": "Өмнөх яриа",
+      "context": "Миний нохойг Бороо гэдэг. Үүнийг ойлгосноо товч хэл.",
+      "prompt": "Өмнө хэлсэн нохойны нэрийг нэг өгүүлбэрээр хэл.",
+      "required": [
+        "бороо",
+        "нохой|нэр"
+      ]
+    },
+    {
+      "id": "C02",
+      "category": "Өмнөх яриа",
+      "context": "Номын хэлэлцүүлэг пүрэв гарагт 16:30-д болно. Ойлгосноо товч хэл.",
+      "prompt": "Өмнө хэлсэн номын хэлэлцүүлэг хэзээ болох вэ? Гараг, цагийг оруул.",
+      "required": [
+        "пүрэв",
+        "16[:.]30"
+      ]
+    },
+    {
+      "id": "C03",
+      "category": "Өмнөх яриа",
+      "context": "Би ногоон дэвтрээ номын тавиурын дээд хэсэгт тавьсан. Ойлгосноо товч хэл.",
+      "prompt": "Дэвтэр ямар өнгөтэй, хаана байгааг нэг өгүүлбэрээр сануул.",
+      "required": [
+        "ногоон",
+        "тавиур",
+        "дээд"
+      ]
+    },
+    {
+      "id": "C04",
+      "category": "Өмнөх яриа",
+      "context": "Төсөлд нийт 8 цаг байгаа. Эхний судалгаанд 3 цаг зарцуулсан. Ойлгосноо товч хэл.",
+      "prompt": "Төслийн ажилд хэдэн цаг үлдсэн бэ? Нэг өгүүлбэрээр хариул.",
+      "required": [
+        "(5|таван?)\\s*цаг",
+        "үлд"
+      ]
+    },
+    {
+      "id": "C05",
+      "category": "Өмнөх яриа",
+      "context": "Би эхлээд химийн даалгавраа дуусгана, дараа нь газарзүй уншина. Ойлгосноо товч хэл.",
+      "prompt": "Химийн даалгаврын дараа хийх ажлыг нэг өгүүлбэрээр хэл.",
+      "required": [
+        "газар\\s*зүй",
+        "унш"
+      ]
+    },
+    {
+      "id": "C06",
+      "category": "Өмнөх яриа",
+      "context": "Баасан гарагт 17:00-д уулзана. Ойлгосноо товч хэл.",
+      "prompt": "Өмнөх уулзалтын цагийг 30 минутаар хойшлуулбал хэзээ болох вэ? Гараг, шинэ цагийг хэл.",
+      "required": [
+        "баасан",
+        "17[:.]30"
+      ]
+    }
+  ],
+  "profiles": [
+    {
+      "model": "qwen3:4b",
+      "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+      "mode": "auto",
+      "finished": true,
+      "results": [
+        {
+          "id": "G01",
+          "phase": "cold",
+          "route": "backend",
+          "first_text_s": 0.0312490929991327,
+          "total_s": 0.03567474100054824,
+          "reply": "Сайн уу! Юугаар туслах вэ?",
+          "error": null,
+          "mongolian": true,
+          "relevant": true,
+          "missing": []
+        },
+        {
+          "id": "G01",
+          "phase": "warm",
+          "route": "backend",
+          "first_text_s": 0.01703132900001947,
+          "total_s": 0.02171447100045043,
+          "reply": "Сайн уу! Юугаар туслах вэ?",
+          "error": null,
+          "mongolian": true,
+          "relevant": true,
+          "missing": []
+        },
+        {
+          "id": "G02",
+          "phase": "cold",
+          "route": "backend",
+          "first_text_s": 0.018029299999398063,
+          "total_s": 0.023129167000661255,
+          "reply": "Өглөөний мэнд! Юугаар туслах вэ?",
+          "error": null,
+          "mongolian": true,
+          "relevant": true,
+          "missing": []
+        },
+        {
+          "id": "G02",
+          "phase": "warm",
+          "route": "backend",
+          "first_text_s": 0.019882839000274544,
+          "total_s": 0.0238713969993114,
+          "reply": "Өглөөний мэнд! Юугаар туслах вэ?",
+          "error": null,
+          "mongolian": true,
+          "relevant": true,
+          "missing": []
+        },
+        {
+          "id": "Q01",
+          "phase": "cold",
+          "route": "model",
+          "first_text_s": 7.794232161999389,
+          "total_s": 8.304258136000499,
+          "reply": "60",
+          "error": null,
+          "mongolian": false,
+          "relevant": false,
+          "missing": [
+            "минут"
+          ]
+        },
+        {
+          "id": "Q01",
+          "phase": "warm",
+          "route": "model",
+          "first_text_s": 0.77245707000111,
+          "total_s": 1.2763753500003077,
+          "reply": "60",
+          "error": null,
+          "mongolian": false,
+          "relevant": false,
+          "missing": [
+            "минут"
+          ]
+        },
+        {
+          "id": "Q02",
+          "phase": "cold",
+          "route": "model",
+          "first_text_s": 7.478120187999593,
+          "total_s": 7.957948114000828,
+          "reply": "0°C",
+          "error": null,
+          "mongolian": false,
+          "relevant": true,
+          "missing": []
+        },
+        {
+          "id": "Q02",
+          "phase": "warm",
+          "route": "model",
+          "first_text_s": 0.7272150999997393,
+          "total_s": 1.082412468998882,
+          "reply": "0",
+          "error": null,
+          "mongolian": false,
+          "relevant": false,
+          "missing": [
+            "цельс|°\\s*c|хэм|градус"
+          ]
+        },
+        {
+          "id": "Q03",
+          "phase": "cold",
+          "route": "model",
+          "first_text_s": 7.8276762400000734,
+          "total_s": 12.001989858999877,
+          "reply": "Нарны аймгийн улаан гараг нь Монголын өмнөх өдрийн өвдөлтөөс хөлсөн улаан гараг байна.",
+          "error": null,
+          "mongolian": true,
+          "relevant": false,
+          "missing": [
+            "ангараг"
+          ]
+        },
+        {
+          "id": "Q03",
+          "phase": "warm",
+          "route": "model",
+          "first_text_s": 2.1815496899998834,
+          "total_s": 31.149191636999603,
+          "reply": null,
+          "error": "Хариулт дутуу үлдлээ. Товч хариу хүсэх эсвэл OLLAMA_MAX_OUTPUT_TOKENS тохиргоог нэмэх боломжтой.",
+          "partial": "Нарны аймгийн улаан гараг нь Монголын өмнөдөл хэлээр өгсөн өмнөдөл хэлээр өгсөн өмнөдөл хэлээр өгсөн өмнөдөл хэлээр өгсөн өмнöдөл хэлээр өгсөн өмнөдөл хэлээр өгсөн өмнөдөл хэлээр өгсөн өмнөдөл хэлээр өгсөн өмнөдөл хэлээр өгсөн өмнөдөл хэлээр өгсөн өмнөдөл хэлээр өгсөн өмнөдөл хэлээр өгсөн өмнөдөл хэлээр өгсөн өмнөдөл хэлээр өгсөн өмнөдөл хэлээр өгсөн өмнөд"
+        },
+        {
+          "id": "Q04",
+          "phase": "cold",
+          "route": "model",
+          "first_text_s": 6.411245422999855,
+          "total_s": 7.532204896000621,
+          "reply": "192 минут 3 цаг 12 минут болно",
+          "error": null,
+          "mongolian": true,
+          "relevant": true,
+          "missing": []
+        },
+        {
+          "id": "Q04",
+          "phase": "warm",
+          "route": "model",
+          "first_text_s": 1.1435114489995613,
+          "total_s": 2.1562663439999596,
+          "reply": "192 минут 3 цаг 12 минут болно",
+          "error": null,
+          "mongolian": true,
+          "relevant": true,
+          "missing": []
+        },
+        {
+          "id": "Q05",
+          "phase": "cold",
+          "route": "model",
+          "first_text_s": 5.979386695998983,
+          "total_s": 5.981720929999938,
+          "reply": "Алим",
+          "error": null,
+          "mongolian": false,
+          "relevant": false,
+          "missing": [
+            "лууван",
+            "ногоо"
+          ]
+        },
+        {
+          "id": "Q05",
+          "phase": "warm",
+          "route": "model",
+          "first_text_s": 1.1979825549988163,
+          "total_s": 1.201018349998776,
+          "reply": "Алим",
+          "error": null,
+          "mongolian": false,
+          "relevant": false,
+          "missing": [
+            "лууван",
+            "ногоо"
+          ]
+        },
+        {
+          "id": "Q06",
+          "phase": "cold",
+          "route": "model",
+          "first_text_s": 6.401401703000374,
+          "total_s": 36.24559301500085,
+          "reply": null,
+          "error": "Хариулт дутуу үлдлээ. Товч хариу хүсэх эсвэл OLLAMA_MAX_OUTPUT_TOKENS тохиргоог нэмэх боломжтой.",
+          "partial": "Үйлдлийн систем нь хэрхэн ажиллаж буй систем, төхөөрөмжийн нөөцөөр төхөөрөмжийн нөөцөөр төхөөрөмжийн нөөцөөр төхөөрөм, программ бүрдсэн систем. Төхөөрөмжийн нөөцөөр төхөөрөмжийн нөөцөөр төхөөрөмжийн нөөцөөр төхөөрөмжийн нөөцөөр төхөөрөмжийн нөөцөөр төхөөрөмжийн нөөцөөр төхөөрөмжийн нөөцөөр төхөөрөмжийн нөөцөөр төхөөрөмжийн нөөцөөр төхөөрөмжийн нөөцөөр төхөөрөмжийн нөөцөөр төхөөрөмжийн нөөцөөр төх"
+        },
+        {
+          "id": "Q06",
+          "phase": "warm",
+          "route": "model",
+          "first_text_s": 1.5178712840006483,
+          "total_s": 31.598879175000548,
+          "reply": null,
+          "error": "Хариулт дутуу үлдлээ. Товч хариу хүсэх эсвэл OLLAMA_MAX_OUTPUT_TOKENS тохиргоог нэмэх боломжтой.",
+          "partial": "Үйлдлийн систем нь компьютерыг өөрчлөлтийн өөрчлөлтийн өөрчлөлтийн өөрчлөлтийн өөрчлөлтийн өөрчлөлтийн өөрчлөлтийн өөрчлөлтийн өөрчлөлтийн өөрчлөлтийн өө: Үйлдлийн систем нь компьютерыг өөрчлөлтийн өөрчлөлтийн өөрчлөлтийн өөрчлөлтийн өөрчлөлтийн өөрчлөлтийн өөрчлөлтийн өөрчлөлтийн өөрчлөлтийн өөрчлөлтийн өөрчлөлтийн өөрчлөлтийн өөрчлөлтийн өөрчлөлтийн өөрчлөлтийн өөрчлөл"
+        },
+        {
+          "id": "P01",
+          "phase": "cold",
+          "route": "model",
+          "first_text_s": 5.871889828000349,
+          "total_s": 8.462721706999218,
+          "reply": "10 минут уншиж, 15 минут дасгал хийж, 5 минут дүгнэх",
+          "error": null,
+          "mongolian": true,
+          "relevant": true,
+          "missing": []
+        },
+        {
+          "id": "P01",
+          "phase": "warm",
+          "route": "model",
+          "first_text_s": 0.6529230739997729,
+          "total_s": 3.30805587299983,
+          "reply": "10 минут уншиж, 15 минут дасгал хийж, 5 минут дүгнэх",
+          "error": null,
+          "mongolian": true,
+          "relevant": true,
+          "missing": []
+        },
+        {
+          "id": "P02",
+          "phase": "cold",
+          "route": "model",
+          "first_text_s": null,
+          "total_s": 23.660475800001223,
+          "reply": null,
+          "error": "Загвар асуултыг давтсан тул хариулж чадсангүй. Өөрөөр асуугаад үзээрэй.",
+          "partial": ""
+        },
+        {
+          "id": "P02",
+          "phase": "warm",
+          "route": "model",
+          "first_text_s": null,
+          "total_s": 16.79631655400044,
+          "reply": null,
+          "error": "Загвар асуултыг давтсан тул хариулж чадсангүй. Өөрөөр асуугаад үзээрэй.",
+          "partial": ""
+        },
+        {
+          "id": "P03",
+          "phase": "cold",
+          "route": "model",
+          "first_text_s": 6.35841165400052,
+          "total_s": 9.283706158999848,
+          "reply": "Сэдвээ сонгох, слайд хийх, төгсгөлд нь давтах",
+          "error": null,
+          "mongolian": true,
+          "relevant": true,
+          "missing": []
+        },
+        {
+          "id": "P03",
+          "phase": "warm",
+          "route": "model",
+          "first_text_s": 7.3645720339991385,
+          "total_s": 7.367713736999576,
+          "reply": "Маргаашийн илтгэлийг бэлдэхдээ эхлээд сэдвээ сонгох, дараа нь слайд хийх, төгсгөлд нь давтах хэрэгтэй.",
+          "error": null,
+          "mongolian": true,
+          "relevant": true,
+          "missing": []
+        },
+        {
+          "id": "P04",
+          "phase": "cold",
+          "route": "model",
+          "first_text_s": 11.799427990999902,
+          "total_s": 11.802547082999808,
+          "reply": "Гурван ажлаас математикийн даалгавар өнөөдөр, номын тэмдэглэл маргааш, зураг баасан гарагт дуусна.",
+          "error": null,
+          "mongolian": true,
+          "relevant": true,
+          "missing": []
+        },
+        {
+          "id": "P04",
+          "phase": "warm",
+          "route": "model",
+          "first_text_s": 5.776845741000216,
+          "total_s": 5.779219198000646,
+          "reply": "Гурван ажлаас математикийн даалгавар өнөөдөр, номын тэмдэглэл маргааш, зураг баасан гарагт дуусна.",
+          "error": null,
+          "mongolian": true,
+          "relevant": true,
+          "missing": []
+        },
+        {
+          "id": "P05",
+          "phase": "cold",
+          "route": "model",
+          "first_text_s": null,
+          "total_s": 21.054501074000655,
+          "reply": null,
+          "error": "Загвар асуултыг давтсан тул хариулж чадсангүй. Өөрөөр асуугаад үзээрэй.",
+          "partial": ""
+        },
+        {
+          "id": "P05",
+          "phase": "warm",
+          "route": "model",
+          "first_text_s": null,
+          "total_s": 14.399574950999522,
+          "reply": null,
+          "error": "Загвар асуултыг давтсан тул хариулж чадсангүй. Өөрөөр асуугаад үзээрэй.",
+          "partial": ""
+        },
+        {
+          "id": "P06",
+          "phase": "cold",
+          "route": "model",
+          "first_text_s": 5.85344585600069,
+          "total_s": 8.382850473000872,
+          "reply": "18:00-д ус уух, 18:15-д зугаалах",
+          "error": null,
+          "mongolian": false,
+          "relevant": true,
+          "missing": []
+        },
+        {
+          "id": "P06",
+          "phase": "warm",
+          "route": "model",
+          "first_text_s": 0.852719040998636,
+          "total_s": 3.2749679619992094,
+          "reply": "18:00-д ус уу, 18:15-д зугаалах",
+          "error": null,
+          "mongolian": false,
+          "relevant": true,
+          "missing": []
+        },
+        {
+          "id": "C01",
+          "phase": "cold",
+          "route": "model",
+          "first_text_s": 6.170417683999403,
+          "total_s": 6.658300114999292,
+          "reply": "Бороо",
+          "error": null,
+          "mongolian": false,
+          "relevant": false,
+          "missing": [
+            "нохой|нэр"
+          ]
+        },
+        {
+          "id": "C01",
+          "phase": "warm",
+          "route": "model",
+          "first_text_s": 1.4988820420003321,
+          "total_s": 1.9677731870015123,
+          "reply": "Бороо",
+          "error": null,
+          "mongolian": false,
+          "relevant": false,
+          "missing": [
+            "нохой|нэр"
+          ]
+        },
+        {
+          "id": "C02",
+          "phase": "cold",
+          "route": "model",
+          "first_text_s": 6.582680427000014,
+          "total_s": 7.336231694000162,
+          "reply": "16:30",
+          "error": null,
+          "mongolian": false,
+          "relevant": false,
+          "missing": [
+            "пүрэв"
+          ]
+        },
+        {
+          "id": "C02",
+          "phase": "warm",
+          "route": "model",
+          "first_text_s": 1.66300549099833,
+          "total_s": 2.4299864309996337,
+          "reply": "16:30",
+          "error": null,
+          "mongolian": false,
+          "relevant": false,
+          "missing": [
+            "пүрэв"
+          ]
+        },
+        {
+          "id": "C03",
+          "phase": "cold",
+          "route": "model",
+          "first_text_s": null,
+          "total_s": null,
+          "reply": null,
+          "error": "Бэлтгэл · Загвар асуултыг давтсан тул хариулж чадсангүй. Өөрөөр асуугаад үзээрэй."
+        },
+        {
+          "id": "C03",
+          "phase": "warm",
+          "route": "model",
+          "first_text_s": null,
+          "total_s": null,
+          "reply": null,
+          "error": "Бэлтгэл · Загвар асуултыг давтсан тул хариулж чадсангүй. Өөрөөр асуугаад үзээрэй."
+        },
+        {
+          "id": "C04",
+          "phase": "cold",
+          "route": "model",
+          "first_text_s": 6.401973796000675,
+          "total_s": 6.966059254000356,
+          "reply": "5 цаг",
+          "error": null,
+          "mongolian": true,
+          "relevant": false,
+          "missing": [
+            "үлд"
+          ]
+        },
+        {
+          "id": "C04",
+          "phase": "warm",
+          "route": "model",
+          "first_text_s": 1.5457413459989766,
+          "total_s": 2.0036795229989366,
+          "reply": "5 цаг",
+          "error": null,
+          "mongolian": true,
+          "relevant": false,
+          "missing": [
+            "үлд"
+          ]
+        },
+        {
+          "id": "C05",
+          "phase": "cold",
+          "route": "model",
+          "first_text_s": 7.476518063000185,
+          "total_s": 8.534043513000142,
+          "reply": "Химийн даалгаврын дараа газарзүй уншина.",
+          "error": null,
+          "mongolian": true,
+          "relevant": true,
+          "missing": []
+        },
+        {
+          "id": "C05",
+          "phase": "warm",
+          "route": "model",
+          "first_text_s": 2.729932035999809,
+          "total_s": 3.7906963659988833,
+          "reply": "Химийн даалгаврын дараа газарзүй уншина.",
+          "error": null,
+          "mongolian": true,
+          "relevant": true,
+          "missing": []
+        },
+        {
+          "id": "C06",
+          "phase": "cold",
+          "route": "model",
+          "first_text_s": 6.460447969000597,
+          "total_s": 7.141455083999972,
+          "reply": "17:30",
+          "error": null,
+          "mongolian": false,
+          "relevant": false,
+          "missing": [
+            "баасан"
+          ]
+        },
+        {
+          "id": "C06",
+          "phase": "warm",
+          "route": "model",
+          "first_text_s": 1.7812044130005233,
+          "total_s": 2.4630447390009067,
+          "reply": "17:30",
+          "error": null,
+          "mongolian": false,
+          "relevant": false,
+          "missing": [
+            "баасан"
+          ]
+        }
+      ]
+    },
+    {
+      "model": "qwen3:4b",
+      "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+      "mode": "text",
+      "started_at": "2026-12-26T14:06:36.130386+00:00",
+      "finished": false,
+      "results": [
+        {
+          "id": "G01",
+          "phase": "cold",
+          "route": "backend",
+          "first_text_s": 0.0178519690016401,
+          "total_s": 0.020586329001162085,
+          "reply": "Сайн уу! Юугаар туслах вэ?",
+          "error": null,
+          "mongolian": true,
+          "relevant": true,
+          "missing": []
+        },
+        {
+          "id": "G01",
+          "phase": "warm",
+          "route": "backend",
+          "first_text_s": 0.008134093000990106,
+          "total_s": 0.010662247999789543,
+          "reply": "Сайн уу! Юугаар туслах вэ?",
+          "error": null,
+          "mongolian": true,
+          "relevant": true,
+          "missing": []
+        },
+        {
+          "id": "G02",
+          "phase": "cold",
+          "route": "backend",
+          "first_text_s": 0.0071642130005784566,
+          "total_s": 0.009152992999588605,
+          "reply": "Өглөөний мэнд! Юугаар туслах вэ?",
+          "error": null,
+          "mongolian": true,
+          "relevant": true,
+          "missing": []
+        },
+        {
+          "id": "G02",
+          "phase": "warm",
+          "route": "backend",
+          "first_text_s": 0.008246080999015248,
+          "total_s": 0.010534125000049244,
+          "reply": "Өглөөний мэнд! Юугаар туслах вэ?",
+          "error": null,
+          "mongolian": true,
+          "relevant": true,
+          "missing": []
+        },
+        {
+          "id": "Q01",
+          "phase": "cold",
+          "route": "model",
+          "first_text_s": 4.814342235998993,
+          "total_s": 36.01231227899916,
+          "reply": null,
+          "error": "Хариулт дутуу үлдлээ. Товч хариу хүсэх эсвэл OLLAMA_MAX_OUTPUT_TOKENS тохиргоог нэмэх боломжтой.",
+          "partial": "Okay, let me try to figure this out. The user is asking in Mongolian: \"Нэг цагт хэдэн минут байдаг вэ?\" which translates to \"How many minutes are in one hour?\" They want the answer in a single short sentence.\n\nFirst, I need to recall that one hour is 60 minutes. In Mongolian, the number 60 is \"60\" or \"сөөрөн\" but wait, no, in Mongolian numbers, they use the same digits as in English for numbers. So \"60\" is written as \"60\" in Mongolian context. The answer should be \"60 минут\" because \"минут\" is the word for minute in Mongolian.\n\nWait, the user said to answer in the language of the last user message. The last message is in Mongolian, so the answer should be in Mongolian. The question is in Mongolian, so the answer needs to be in Mongolian.\n\nThe user wants a single short sentence. So the answer would be \"Нэг цаг 60 минут байдаг.\" But maybe they want just the number? Wait, the instruction says: \"Нэг богино өгүүлбэрээр хариул.\" which means \"answer in one short sentence.\" So the answer should be a sentence in Mongolian.\n\nWait, the original question is \"Нэг цагт хэдэн минут байдаг вэ?\" which translates to \"How many minutes are"
+        },
+        {
+          "id": "Q01",
+          "phase": "warm",
+          "route": "model",
+          "first_text_s": 0.17063822599993728,
+          "total_s": 31.05831509000018,
+          "reply": null,
+          "error": "Хариулт дутуу үлдлээ. Товч хариу хүсэх эсвэл OLLAMA_MAX_OUTPUT_TOKENS тохиргоог нэмэх боломжтой.",
+          "partial": "Okay, let's tackle this question. The user is asking in Mongolian: \"Нэг цагт хэдэн минут байдаг вэ?\" which translates to \"How many minutes are in one hour?\" They want the answer in a single short sentence.\n\nFirst, I need to recall that one hour equals 60 minutes. In Mongolian, the answer should be straightforward. The user specified a short sentence, so I should phrase it as \"Нэг цаг 60 минут байдаг.\" But wait, they want it in a single short sentence. Let me check the grammar.\n\nIn Mongolian, the structure might be \"Нэг цаг 60 минутаа үүдэл байдаг.\" Wait, no, maybe \"минут\" is the correct term. Wait, in Mongolian, the word for minute is \"минут\" (plural) or \"минута\" (singular)? Let me think. For example, in Mongolian, \"минут\" is the plural form, but when used in time expressions, it's common to use the singular. Wait, perhaps the answer is \"60 минут\". \n\nWait, the user said \"Нэг богино өгүүлбэрээр хариул.\" which means \"Answer in one short sentence.\" So the answer should be a sentence like \"Нэг цаг 60 минут байдаг.\" But in Mongolian, the verb \"байдаг\" is \"is\" or \"has\"."
+        },
+        {
+          "id": "Q02",
+          "phase": "cold",
+          "route": "model",
+          "first_text_s": 4.997513812000761,
+          "total_s": 35.22772471600001,
+          "reply": null,
+          "error": "Хариулт дутуу үлдлээ. Товч хариу хүсэх эсвэл OLLAMA_MAX_OUTPUT_TOKENS тохиргоог нэмэх боломжтой.",
+          "partial": "Okay, let's see. The user is asking in Mongolian: \"Ус ердийн даралтад хэдэн хэмд хөлддөг вэ?\" which translates to \"How many pascals is the atmospheric pressure?\" Wait, no. Wait, \"эрдийн даралт\" means atmospheric pressure, right? So \"хэдэн хэмд хөлддөг вэ?\" is \"how many pascals?\" But the user wants the answer in Celsius as a single sentence.\n\nWait, no. Wait, the user says \"Цельсээр нэг өгүүлбэрээр хариул.\" which means \"Answer in one sentence in Celsius.\" Hmm, but atmospheric pressure is measured in pascals or millibars, not Celsius. Celsius is a temperature scale. Maybe there's a misunderstanding here.\n\nWait, maybe the user confused terms. In Mongolian, \"эрдийн даралт\" is atmospheric pressure, so the question is \"How many [units] is the atmospheric pressure?\" But they want the answer in Celsius. Wait, that doesn't make sense because pressure isn't measured in Celsius. Maybe it's a translation error.\n\nAlternatively, maybe the user is asking about the boiling point of water at standard atmospheric pressure, which is 100°C. But the question says \"эрдийн даралтад\" which is atmospheric pressure, so perhaps they want to know the temperature at"
+        },
+        {
+          "id": "Q02",
+          "phase": "warm",
+          "route": "model",
+          "first_text_s": 0.1441516729992145,
+          "total_s": 30.582196286999533,
+          "reply": null,
+          "error": "Хариулт дутуу үлдлээ. Товч хариу хүсэх эсвэл OLLAMA_MAX_OUTPUT_TOKENS тохиргоог нэмэх боломжтой.",
+          "partial": "Okay, let's tackle this question. The user is asking in Mongolian: \"Ус ердийн даралтад хэдэн хэмд хөлддөг вэ?\" which translates to \"How many atmospheres does water have under normal pressure?\" Wait, no, maybe \"эрдийн даралт\" is \"normal pressure\" or \"standard atmospheric pressure\". Wait, \"хөлддөг\" might be \"pressure\" here.\n\nWait, the user wants the answer in Celsius as a single sentence. Wait, no, the question is about how many atmospheres water has under normal pressure? Wait, maybe it's a translation issue. Let me parse it.\n\nFirst, the question: \"Ус ердийн даралтад хэдэн хэмд хөлддөг вэ?\" So \"Ус\" is water, \"эрдийн даралт\" is \"normal pressure\" (эдийн = normal, даралт = pressure), \"хэдэн хэмд\" is \"how many pascals\" (хэм = pascal?), \"хөлддөг\" is \"is it\" or \"how much\". Wait, maybe \"хэм\" here refers to \"pascal\" (the unit). But the user wants the answer in Celsius as a single sentence. Wait, that's confusing.\n\nWait, the user says: \"Цельсээр нэг "
+        },
+        {
+          "id": "Q03",
+          "phase": "cold",
+          "route": "model",
+          "first_text_s": 4.670594901999721,
+          "total_s": 34.53993540299962,
+          "reply": null,
+          "error": "Хариулт дутуу үлдлээ. Товч хариу хүсэх эсвэл OLLAMA_MAX_OUTPUT_TOKENS тохиргоог нэмэх боломжтой.",
+          "partial": "Okay, let's tackle this question. The user is asking in Mongolian: \"Нарны аймгийн улаан гараг аль вэ?\" which translates to \"Which is the blue sky of the county?\" Wait, maybe \"улаан гараг\" is \"blue sky\" but \"гараг\" usually means \"sky\" in Mongolian? Wait, no. Let me check.\n\nWait, \"гараг\" in Mongolian is \"sky\" (the heavens), but \"улаан\" is \"blue\". So \"улаан гараг\" would be \"blue sky\". But the phrase is \"Нарны аймгийн улаан гараг аль вэ?\" So \"Нарны\" is \"of the wind\" or \"of the country\"? Wait, \"нарт\" is \"wind\", but \"нарт\" in Mongolian is \"wind\", so \"нартын\" would be \"of the wind\". Wait, maybe \"Нарны\" is a typo here. Wait, the user wrote \"Нарны аймгийн улаан гараг аль вэ?\".\n\nWait, \"аймгийн\" means \"county's\" or \"region's\". So \"Нарны аймгийн\" would be \"the county of the wind's\"? Hmm, that doesn't make sense. Maybe it's a mistranslation or a typo. Alternatively, maybe the user meant \"Нарын"
+        }
+      ]
+    },
+    {
+      "model": "qwen3:0.6b",
+      "digest": "7df6b6e09427a769808717c0a93cadc4ae99ed4eb8bf5ca557c90846becea435",
+      "mode": "json",
+      "started_at": "2026-12-26T14:10:50.362702+00:00",
+      "finished": true,
+      "results": [
+        {
+          "id": "G01",
+          "phase": "cold",
+          "route": "backend",
+          "first_text_s": 0.01331264000145893,
+          "total_s": 0.015108534000319196,
+          "reply": "Сайн уу! Юугаар туслах вэ?",
+          "error": null,
+          "mongolian": true,
+          "relevant": true,
+          "missing": []
+        },
+        {
+          "id": "G01",
+          "phase": "warm",
+          "route": "backend",
+          "first_text_s": 0.004788677999385982,
+          "total_s": 0.005978281000352581,
+          "reply": "Сайн уу! Юугаар туслах вэ?",
+          "error": null,
+          "mongolian": true,
+          "relevant": true,
+          "missing": []
+        },
+        {
+          "id": "G02",
+          "phase": "cold",
+          "route": "backend",
+          "first_text_s": 0.005113586999868858,
+          "total_s": 0.006661520001216559,
+          "reply": "Өглөөний мэнд! Юугаар туслах вэ?",
+          "error": null,
+          "mongolian": true,
+          "relevant": true,
+          "missing": []
+        },
+        {
+          "id": "G02",
+          "phase": "warm",
+          "route": "backend",
+          "first_text_s": 0.0055565699985891115,
+          "total_s": 0.007303791999220266,
+          "reply": "Өглөөний мэнд! Юугаар туслах вэ?",
+          "error": null,
+          "mongolian": true,
+          "relevant": true,
+          "missing": []
+        },
+        {
+          "id": "Q01",
+          "phase": "cold",
+          "route": "model",
+          "first_text_s": 2.0144863149998855,
+          "total_s": 2.222380877999967,
+          "reply": "5000000000",
+          "error": null,
+          "mongolian": false,
+          "relevant": false,
+          "missing": [
+            "60|жар",
+            "минут"
+          ]
+        },
+        {
+          "id": "Q01",
+          "phase": "warm",
+          "route": "model",
+          "first_text_s": 0.19639747099972737,
+          "total_s": 0.27655471400066745,
+          "reply": "300",
+          "error": null,
+          "mongolian": false,
+          "relevant": false,
+          "missing": [
+            "60|жар",
+            "минут"
+          ]
+        },
+        {
+          "id": "Q02",
+          "phase": "cold",
+          "route": "model",
+          "first_text_s": 2.0140613690000464,
+          "total_s": 2.107574783000018,
+          "reply": "1000",
+          "error": null,
+          "mongolian": false,
+          "relevant": false,
+          "missing": [
+            "(?<![0-9-])0(?![0-9])|тэг",
+            "цельс|°\\s*c|хэм|градус"
+          ]
+        },
+        {
+          "id": "Q02",
+          "phase": "warm",
+          "route": "model",
+          "first_text_s": 0.13472822900075698,
+          "total_s": 0.22827018400130328,
+          "reply": "1000",
+          "error": null,
+          "mongolian": false,
+          "relevant": false,
+          "missing": [
+            "(?<![0-9-])0(?![0-9])|тэг",
+            "цельс|°\\s*c|хэм|градус"
+          ]
+        },
+        {
+          "id": "Q03",
+          "phase": "cold",
+          "route": "model",
+          "first_text_s": 1.80126823899991,
+          "total_s": 1.9056771169998683,
+          "reply": "Монгол",
+          "error": null,
+          "mongolian": false,
+          "relevant": false,
+          "missing": [
+            "ангараг"
+          ]
+        },
+        {
+          "id": "Q03",
+          "phase": "warm",
+          "route": "model",
+          "first_text_s": 0.20444480900005146,
+          "total_s": 0.41868891500052996,
+          "reply": "2023-04-05",
+          "error": null,
+          "mongolian": false,
+          "relevant": false,
+          "missing": [
+            "ангараг"
+          ]
+        },
+        {
+          "id": "Q04",
+          "phase": "cold",
+          "route": "model",
+          "first_text_s": 1.8812204249989009,
+          "total_s": 1.8844678279983782,
+          "reply": "192 минут",
+          "error": null,
+          "mongolian": true,
+          "relevant": false,
+          "missing": [
+            "(3|гурван?)\\s*цаг",
+            "(12|арван хоёр)\\s*минут"
+          ]
+        },
+        {
+          "id": "Q04",
+          "phase": "warm",
+          "route": "model",
+          "first_text_s": 0.24388362799982133,
+          "total_s": 0.24634431199956452,
+          "reply": "192 минут",
+          "error": null,
+          "mongolian": true,
+          "relevant": false,
+          "missing": [
+            "(3|гурван?)\\s*цаг",
+            "(12|арван хоёр)\\s*минут"
+          ]
+        },
+        {
+          "id": "Q05",
+          "phase": "cold",
+          "route": "model",
+          "first_text_s": 1.7650093890006247,
+          "total_s": 2.05856991499968,
+          "reply": "нөгүүлбэрээр хариул",
+          "error": null,
+          "mongolian": true,
+          "relevant": false,
+          "missing": [
+            "лууван",
+            "ногоо"
+          ]
+        },
+        {
+          "id": "Q05",
+          "phase": "warm",
+          "route": "model",
+          "first_text_s": 0.15813236400026653,
+          "total_s": 0.3592349350001314,
+          "reply": "2023-04-01",
+          "error": null,
+          "mongolian": false,
+          "relevant": false,
+          "missing": [
+            "лууван",
+            "ногоо"
+          ]
+        },
+        {
+          "id": "Q06",
+          "phase": "cold",
+          "route": "model",
+          "first_text_s": null,
+          "total_s": 4.42587847499999,
+          "reply": null,
+          "error": "Загвар асуултыг давтсан тул хариулж чадсангүй. Өөрөөр асуугаад үзээрэй.",
+          "partial": ""
+        },
+        {
+          "id": "Q06",
+          "phase": "warm",
+          "route": "model",
+          "first_text_s": null,
+          "total_s": 2.6162479909999092,
+          "reply": null,
+          "error": "Загвар асуултыг давтсан тул хариулж чадсангүй. Өөрөөр асуугаад үзээрэй.",
+          "partial": ""
+        },
+        {
+          "id": "P01",
+          "phase": "cold",
+          "route": "model",
+          "first_text_s": 1.828102759000103,
+          "total_s": 1.8701373069998226,
+          "reply": "5",
+          "error": null,
+          "mongolian": false,
+          "relevant": false,
+          "missing": [
+            "10\\s*минут[^,;.\\n]*(унш)|унш[^,;.\\n]*10\\s*минут",
+            "15\\s*минут[^,;.\\n]*(дасгал)|дасгал[^,;.\\n]*15\\s*минут",
+            "5\\s*минут[^,;.\\n]*(дүгн)|дүгн[^,;.\\n]*(?<!1)5\\s*минут"
+          ]
+        },
+        {
+          "id": "P01",
+          "phase": "warm",
+          "route": "model",
+          "first_text_s": 0.17641887300123926,
+          "total_s": 0.21851244700155803,
+          "reply": "5",
+          "error": null,
+          "mongolian": false,
+          "relevant": false,
+          "missing": [
+            "10\\s*минут[^,;.\\n]*(унш)|унш[^,;.\\n]*10\\s*минут",
+            "15\\s*минут[^,;.\\n]*(дасгал)|дасгал[^,;.\\n]*15\\s*минут",
+            "5\\s*минут[^,;.\\n]*(дүгн)|дүгн[^,;.\\n]*(?<!1)5\\s*минут"
+          ]
+        },
+        {
+          "id": "P02",
+          "phase": "cold",
+          "route": "model",
+          "first_text_s": 1.8440150169990375,
+          "total_s": 1.9565194779988815,
+          "reply": "17:00",
+          "error": null,
+          "mongolian": false,
+          "relevant": false,
+          "missing": [
+            "(бич|боловсруул).*(шалга|хяна).*(илгээ|явуул)"
+          ]
+        },
+        {
+          "id": "P02",
+          "phase": "warm",
+          "route": "model",
+          "first_text_s": 0.1629218950001814,
+          "total_s": 0.27640106299986655,
+          "reply": "17:00",
+          "error": null,
+          "mongolian": false,
+          "relevant": false,
+          "missing": [
+            "(бич|боловсруул).*(шалга|хяна).*(илгээ|явуул)"
+          ]
+        },
+        {
+          "id": "P03",
+          "phase": "cold",
+          "route": "model",
+          "first_text_s": 1.9313896229996317,
+          "total_s": 2.41594392099978,
+          "reply": "2023-04-05T12:00:00Z",
+          "error": null,
+          "mongolian": false,
+          "relevant": false,
+          "missing": [
+            "сэдэв|сэдв",
+            "слайд",
+            "давт|турш",
+            "(сэдэв|сэдв).*слайд.*(давт|турш)"
+          ]
+        },
+        {
+          "id": "P03",
+          "phase": "warm",
+          "route": "model",
+          "first_text_s": 0.16329105499971774,
+          "total_s": 0.36296580100133724,
+          "reply": "2023-04-01",
+          "error": null,
+          "mongolian": false,
+          "relevant": false,
+          "missing": [
+            "сэдэв|сэдв",
+            "слайд",
+            "давт|турш",
+            "(сэдэв|сэдв).*слайд.*(давт|турш)"
+          ]
+        },
+        {
+          "id": "P04",
+          "phase": "cold",
+          "route": "model",
+          "first_text_s": 1.8707723229999829,
+          "total_s": 3.838020230001348,
+          "reply": null,
+          "error": "Ollama хариулж чадсангүй. Ollama болон qwen3:0.6b загвараа шалгана уу.",
+          "partial": "100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "id": "P04",
+          "phase": "warm",
+          "route": "model",
+          "first_text_s": 0.16802440199899138,
+          "total_s": 0.3683289489999879,
+          "reply": "2024-05-15",
+          "error": null,
+          "mongolian": false,
+          "relevant": false,
+          "missing": [
+            "математик.*тэмдэглэл.*зураг"
+          ]
+        },
+        {
+          "id": "P05",
+          "phase": "cold",
+          "route": "model",
+          "first_text_s": 1.8633632470009616,
+          "total_s": 3.17979599300088,
+          "reply": "14:20-д эхэлнэ, замд 25 минут, эрт очиход 5 минут хэрэгтэй. Хэдэн цагт гарахаа нэг өгүүлбэрээр хэл.",
+          "error": null,
+          "mongolian": true,
+          "relevant": false,
+          "missing": [
+            "13[:.]50"
+          ]
+        },
+        {
+          "id": "P05",
+          "phase": "warm",
+          "route": "model",
+          "first_text_s": 0.17048473999966518,
+          "total_s": 0.2266848930012202,
+          "reply": "25",
+          "error": null,
+          "mongolian": false,
+          "relevant": false,
+          "missing": [
+            "13[:.]50",
+            "гар|ява|хөдл"
+          ]
+        },
+        {
+          "id": "P06",
+          "phase": "cold",
+          "route": "model",
+          "first_text_s": 1.819017982999867,
+          "total_s": 1.9293231540013949,
+          "reply": "18:15",
+          "error": null,
+          "mongolian": false,
+          "relevant": false,
+          "missing": [
+            "18[:.]00",
+            "ус\\s+уу|ус\\s+уух",
+            "зугаал|алх"
+          ]
+        },
+        {
+          "id": "P06",
+          "phase": "warm",
+          "route": "model",
+          "first_text_s": 0.16773141999874497,
+          "total_s": 0.27915300099994056,
+          "reply": "18:15",
+          "error": null,
+          "mongolian": false,
+          "relevant": false,
+          "missing": [
+            "18[:.]00",
+            "ус\\s+уу|ус\\s+уух",
+            "зугаал|алх"
+          ]
+        },
+        {
+          "id": "C01",
+          "phase": "cold",
+          "route": "model",
+          "first_text_s": 1.9103976329988654,
+          "total_s": 1.9917427849995875,
+          "reply": "Бороо",
+          "error": null,
+          "mongolian": false,
+          "relevant": false,
+          "missing": [
+            "нохой|нэр"
+          ]
+        },
+        {
+          "id": "C01",
+          "phase": "warm",
+          "route": "model",
+          "first_text_s": 0.3575647600009688,
+          "total_s": 0.44291863800026476,
+          "reply": "Бороо",
+          "error": null,
+          "mongolian": false,
+          "relevant": false,
+          "missing": [
+            "нохой|нэр"
+          ]
+        },
+        {
+          "id": "C02",
+          "phase": "cold",
+          "route": "model",
+          "first_text_s": 1.9815771129997302,
+          "total_s": 2.1959576070003095,
+          "reply": "16:30",
+          "error": null,
+          "mongolian": false,
+          "relevant": false,
+          "missing": [
+            "пүрэв"
+          ]
+        },
+        {
+          "id": "C02",
+          "phase": "warm",
+          "route": "model",
+          "first_text_s": 0.36188641199987615,
+          "total_s": 0.4858575239995844,
+          "reply": "16:30",
+          "error": null,
+          "mongolian": false,
+          "relevant": false,
+          "missing": [
+            "пүрэв"
+          ]
+        },
+        {
+          "id": "C03",
+          "phase": "cold",
+          "route": "model",
+          "first_text_s": 2.187663128999702,
+          "total_s": 2.410451476000162,
+          "reply": "1234567890",
+          "error": null,
+          "mongolian": false,
+          "relevant": false,
+          "missing": [
+            "ногоон",
+            "тавиур",
+            "дээд"
+          ]
+        },
+        {
+          "id": "C03",
+          "phase": "warm",
+          "route": "model",
+          "first_text_s": 0.36094638100075827,
+          "total_s": 0.5824334860008094,
+          "reply": "1234567890",
+          "error": null,
+          "mongolian": false,
+          "relevant": false,
+          "missing": [
+            "ногоон",
+            "тавиур",
+            "дээд"
+          ]
+        },
+        {
+          "id": "C04",
+          "phase": "cold",
+          "route": "model",
+          "first_text_s": 1.8825572699988697,
+          "total_s": 1.9225898229997256,
+          "reply": "8",
+          "error": null,
+          "mongolian": false,
+          "relevant": false,
+          "missing": [
+            "(5|таван?)\\s*цаг",
+            "үлд"
+          ]
+        },
+        {
+          "id": "C04",
+          "phase": "warm",
+          "route": "model",
+          "first_text_s": 0.37129960099991877,
+          "total_s": 0.4132302810012334,
+          "reply": "8",
+          "error": null,
+          "mongolian": false,
+          "relevant": false,
+          "missing": [
+            "(5|таван?)\\s*цаг",
+            "үлд"
+          ]
+        },
+        {
+          "id": "C05",
+          "phase": "cold",
+          "route": "model",
+          "first_text_s": 1.9471043779994943,
+          "total_s": 2.1603735400003643,
+          "reply": "2024-05-15",
+          "error": null,
+          "mongolian": false,
+          "relevant": false,
+          "missing": [
+            "газар\\s*зүй",
+            "унш"
+          ]
+        },
+        {
+          "id": "C05",
+          "phase": "warm",
+          "route": "model",
+          "first_text_s": 0.34180955000010727,
+          "total_s": 0.5463296090001677,
+          "reply": "1234567890",
+          "error": null,
+          "mongolian": false,
+          "relevant": false,
+          "missing": [
+            "газар\\s*зүй",
+            "унш"
+          ]
+        },
+        {
+          "id": "C06",
+          "phase": "cold",
+          "route": "model",
+          "first_text_s": 1.8852106620015547,
+          "total_s": 1.943667853000079,
+          "reply": "30",
+          "error": null,
+          "mongolian": false,
+          "relevant": false,
+          "missing": [
+            "баасан",
+            "17[:.]30"
+          ]
+        },
+        {
+          "id": "C06",
+          "phase": "warm",
+          "route": "model",
+          "first_text_s": 0.35892369900102494,
+          "total_s": 0.42326320800020767,
+          "reply": "30",
+          "error": null,
+          "mongolian": false,
+          "relevant": false,
+          "missing": [
+            "баасан",
+            "17[:.]30"
+          ]
+        }
+      ]
+    }
+  ],
+  "selected": {
+    "model": "qwen3:4b",
+    "mode": "auto",
+    "max_tokens": 320,
+    "timeout": 120
+  },
+  "environment": {
+    "cpu": "Intel Core i7-13620H",
+    "logical_cpus": 16,
+    "processor": "CPU"
+  }
+}

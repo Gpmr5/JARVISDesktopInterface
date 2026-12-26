@@ -5,7 +5,7 @@ import tkinter as tk
 from tkinter import ttk
 from uuid import uuid4
 
-from app.backend import Backend, BackendError
+from app.backend import Backend, BackendError, BackendHTTPError, StreamCancellation
 
 
 PAPER = "#faf8f2"
@@ -22,6 +22,11 @@ MODEL_STATUS = {
 }
 
 
+def model_summary(data):
+    state = MODEL_STATUS.get(data["status"], MODEL_STATUS["unavailable"])
+    return f"Backend холбогдсон · {data['model']} · {state}"
+
+
 class Desktop:
     def __init__(self, root, backend):
         self.root = root
@@ -33,13 +38,15 @@ class Desktop:
         self.conversations = []
         self.turns = []
         self.pending = None
-        self.failed = None
+        self.cancellation = None
+        self.unfinished = {}
         self.notice = tk.StringVar()
         self.title = tk.StringVar(value="Шинэ чат")
         self.health = tk.StringVar(value="Холболт шалгаж байна…")
         self.build()
-        self.root.after(35, self.poll)
-        self.refresh()
+        self.poll_job = self.root.after(35, self.poll)
+        self.root.protocol("WM_DELETE_WINDOW", self.close)
+        self.refresh(reopen=True)
 
     def build(self):
         root = self.root
@@ -89,6 +96,7 @@ class Desktop:
         scroll.configure(command=self.thread.yview)
         self.thread.tag_configure("label", font=("DejaVu Sans", 10, "bold"), foreground=ACCENT)
         self.thread.tag_configure("hint", foreground=MUTED)
+        self.thread.tag_configure("error", foreground="#9a3329")
 
         composer = tk.Frame(panel, bg=PAPER)
         composer.grid(row=3, column=0, columnspan=2, sticky="ew", pady=(14, 0))
@@ -104,7 +112,11 @@ class Desktop:
                                      fg=WHITE, activebackground="#124b3c", activeforeground=WHITE, padx=18, pady=8)
         self.send_button.pack(fill="x")
         self.retry_button = ttk.Button(actions, text="Дахин оролдох", command=self.retry)
-        self.retry_button.pack(pady=(4, 0))
+        self.retry_button.pack(fill="x", pady=(4, 0))
+        self.reuse_button = ttk.Button(actions, text="Ноорогт авах", command=self.reuse_question)
+        self.reuse_button.pack(fill="x", pady=(4, 0))
+        self.cancel_button = ttk.Button(actions, text="Хариулт цуцлах", command=self.cancel)
+        self.cancel_button.pack(fill="x", pady=(4, 0))
         tk.Label(panel, textvariable=self.notice, bg=PAPER, fg=MUTED, anchor="w").grid(
             row=4, column=0, columnspan=2, sticky="ew", pady=(6, 0)
         )
@@ -114,7 +126,13 @@ class Desktop:
         state = "disabled" if self.busy else "normal"
         for widget in (self.history, self.new_button, self.refresh_button, self.send_button):
             widget.configure(state=state)
-        self.retry_button.configure(state="normal" if self.failed and not self.busy else "disabled")
+        retry_state = "normal" if not self.busy and self.failed_turn() else "disabled"
+        self.retry_button.configure(state=retry_state)
+        self.reuse_button.configure(state=retry_state)
+        self.cancel_button.configure(state="normal" if self.cancellation else "disabled")
+
+    def failed_turn(self):
+        return next((turn for turn in reversed(self.turns) if turn["reply"] is None), None)
 
     def render(self):
         position = self.thread.yview()
@@ -122,15 +140,26 @@ class Desktop:
         self.thread.delete("1.0", "end")
         if not self.turns:
             self.thread.insert("end", "Эндээс мессеж бичиж эхлээрэй.\n", "hint")
+        failed = self.failed_turn()
         for turn in self.turns:
             self.thread.insert("end", "Та\n", "label")
             self.thread.insert("end", turn["content"] + "\n\n")
             self.thread.insert("end", "JARVIS\n", "label")
-            if turn["reply"] is None:
-                prompt = "Хариулж байна…" if turn is self.pending else "Хариулт дуусаагүй."
-                self.thread.insert("end", prompt, "hint")
-            else:
-                self.thread.insert("end", turn["reply"])
+            text = turn["reply"] if turn["reply"] is not None else turn.get("partial", "")
+            if text:
+                self.thread.insert("end", text)
+            if turn is self.pending:
+                if not text:
+                    self.thread.insert("end", "Хариулж байна…", "hint")
+            elif turn.get("error"):
+                if text:
+                    self.thread.insert("end", "\n\nХариулт дутуу үлдлээ. ", "error")
+                self.thread.insert("end", turn["error"], "error")
+            elif turn["reply"] is None:
+                hint = "Хариулт хадгалагдаагүй."
+                if turn is failed:
+                    hint += " Дахин оролдох товчийг ашиглана уу."
+                self.thread.insert("end", hint, "hint")
             self.thread.insert("end", "\n\n")
         self.thread.configure(state="disabled")
         if self.pending or position[1] >= .98:
@@ -150,7 +179,7 @@ class Desktop:
 
         Thread(target=run, daemon=True).start()
 
-    def refresh(self):
+    def refresh(self, *, reopen=False):
         if self.busy:
             return
         if not self.checking_status:
@@ -163,6 +192,8 @@ class Desktop:
             chats = self.backend.conversations()
             ids = {chat["id"] for chat in chats}
             target = selected if selected in ids else None
+            if reopen and chats:
+                target = chats[0]["id"]
             return chats, target, self.backend.messages(target) if target else []
 
         self.busy = True
@@ -197,14 +228,22 @@ class Desktop:
 
     def change_chat(self, target, turns):
         self.selected = target
-        self.turns = turns
-        self.failed = turns[-1] if turns and turns[-1]["reply"] is None else None
+        local = self.unfinished.get(target, {})
+        merged = []
+        for turn in turns:
+            request_id = turn["request_id"]
+            if turn["reply"] is not None:
+                local.pop(request_id, None)
+            merged.append(local.get(request_id, turn))
+        seen = {turn["request_id"] for turn in merged}
+        self.turns = merged + [turn for request_id, turn in local.items() if request_id not in seen]
         self.select_title()
         self.render()
 
     def new_chat(self):
         if not self.busy:
             self.history.selection_clear(0, "end")
+            self.unfinished.pop(None, None)
             self.change_chat(None, [])
             self.notice.set("")
             self.entry.delete("1.0", "end")
@@ -223,54 +262,112 @@ class Desktop:
             self.notice.set("1–4000 тэмдэгттэй мессеж оруулна уу.")
             return
         self.entry.delete("1.0", "end")
-        turn = {"request_id": str(uuid4()), "content": content, "reply": None}
-        self.turns.append(turn)
+        turn = self.failed_turn()
+        if turn is None or turn["content"] != content:
+            turn = {"request_id": str(uuid4()), "content": content, "reply": None}
+            self.turns.append(turn)
         self.dispatch(turn)
 
     def retry(self):
-        if self.failed and not self.busy:
-            self.dispatch(self.failed)
+        if not self.busy and (turn := self.failed_turn()):
+            self.dispatch(turn)
+
+    def reuse_question(self):
+        if not self.busy and (turn := self.failed_turn()):
+            self.entry.delete("1.0", "end")
+            self.entry.insert("1.0", turn["content"])
+            self.entry.focus_set()
 
     def dispatch(self, turn):
         self.pending = turn
-        turn["reply"] = None
-        self.failed = None
+        turn.pop("partial", None)
+        turn.pop("error", None)
+        self.unfinished.setdefault(self.selected, {})[turn["request_id"]] = turn
         self.busy = True
-        self.notice.set("Хариулж байна…")
+        if self.selected is None:
+            self.notice.set("Чат үүсгэж байна…")
+            self.work(self.backend.create_conversation, "target", "send_error")
+        else:
+            self.start_stream()
         self.render()
         self.update_controls()
-        selected = self.selected
 
-        def send():
-            target = selected or self.backend.create_conversation()
-            self.put("target", target)
-            reply = self.backend.send(target, turn["request_id"], turn["content"], lambda value: self.put("delta", value))
-            return reply
+    def start_stream(self):
+        cancellation = self.cancellation = StreamCancellation()
+        target = self.selected
+        request_id = self.pending["request_id"]
+        content = self.pending["content"]
+        self.notice.set("Хариулж байна…")
 
-        self.work(send, "sent", "send_error")
+        def emit(kind, data):
+            self.put("stream", (cancellation, kind, data))
+
+        def run():
+            try:
+                for delay in (0.1, 0.25, 0.5, None):
+                    try:
+                        reply = self.backend.send(
+                            target, request_id, content, lambda value: emit("delta", value),
+                            cancellation=cancellation,
+                        )
+                        emit("sent", reply)
+                        return
+                    except BackendHTTPError as error:
+                        if error.status != 409 or delay is None:
+                            raise
+                        cancellation.wait(delay)
+            except (BackendError, OSError, ValueError, KeyError, TypeError) as error:
+                emit("send_error", str(error))
+
+        Thread(target=run, daemon=True).start()
+
+    def finish_request(self):
+        self.pending = None
+        self.cancellation = None
+        self.busy = False
+        self.notice.set("")
+        self.render()
+        self.update_controls()
+
+    def cancel(self):
+        if self.cancellation is None:
+            return
+        self.cancellation.cancel()
+        self.pending["error"] = "Хариултыг цуцалсан. Дахин оролдох боломжтой."
+        self.finish_request()
+        self.work(self.backend.conversations, "history", "history_error")
+
+    def close(self):
+        if self.cancellation is not None:
+            self.cancellation.cancel()
+        self.root.after_cancel(self.poll_job)
+        self.root.destroy()
 
     def poll(self):
         dirty = False
         try:
             for _ in range(100):
                 kind, data = self.events.get_nowait()
-                if kind == "delta" and self.pending:
-                    self.pending["reply"] = (self.pending["reply"] or "") + data
-                    dirty = True
-                else:
-                    self.handle(kind, data)
+                if kind == "stream":
+                    cancellation, kind, data = data
+                    if cancellation is not self.cancellation:
+                        continue
+                    if kind == "delta":
+                        self.pending["partial"] = self.pending.get("partial", "") + data
+                        dirty = True
+                        continue
+                self.handle(kind, data)
         except Empty:
             pass
         if dirty:
             self.render()
-        self.root.after(35, self.poll)
+        self.poll_job = self.root.after(35, self.poll)
 
     def handle(self, kind, data):
         match kind:
             case "model":
                 self.checking_status = False
-                state = MODEL_STATUS.get(data["status"], "төлөв тодорхойгүй")
-                self.health.set(f"Backend холбогдсон · {data['model']} · {state}")
+                self.health.set(model_summary(data))
             case "model_error":
                 self.checking_status = False
                 self.health.set(data)
@@ -285,28 +382,28 @@ class Desktop:
                 self.entry.delete("1.0", "end")
                 self.busy = False
             case "target":
+                self.unfinished[data] = self.unfinished.pop(None)
                 self.selected = data
                 self.select_title()
+                self.start_stream()
             case "sent":
                 self.pending["reply"] = data
-                self.pending = None
-                self.busy = False
-                self.notice.set("")
-                self.render()
+                self.pending.pop("partial", None)
+                self.unfinished[self.selected].pop(self.pending["request_id"], None)
+                self.finish_request()
                 self.work(self.backend.conversations, "history", "history_error")
             case "send_error":
-                self.failed = self.pending
-                self.pending = None
-                self.busy = False
-                self.notice.set(data)
-                self.render()
+                self.pending["error"] = data
+                self.finish_request()
+                if self.selected is not None:
+                    self.work(self.backend.conversations, "history", "history_error")
             case "history":
                 self.fill_history(data)
             case "load_error":
                 self.fill_history(self.conversations)
                 self.busy = False
                 self.notice.set(data)
-            case "history_error":
+            case "history_error" if not self.busy:
                 self.notice.set(data)
         self.update_controls()
 
@@ -314,15 +411,22 @@ class Desktop:
 def main():
     parser = argparse.ArgumentParser(description="JARVIS Desktop")
     parser.add_argument("--backend", default="http://127.0.0.1:8000")
+    parser.add_argument("--check-backend", action="store_true", help="Цонх нээлгүй backend болон загварын төлөв шалгана.")
     args = parser.parse_args()
     try:
         backend = Backend(args.backend)
+        if args.check_backend:
+            model = backend.status()
+            print(model_summary(model))
+            return 0 if model["status"] == "ready" else 1
         root = tk.Tk()
-    except (ValueError, tk.TclError) as error:
+    except (ValueError, BackendError, tk.TclError) as error:
+        if args.check_backend:
+            parser.exit(1, f"{error}\n")
         parser.exit(2, f"Desktop цонхыг нээж чадсангүй. {error}\n")
     Desktop(root, backend)
     root.mainloop()
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
